@@ -1,0 +1,78 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Resolve AI Bridge | Jeremy Sauber</title>
+  <meta name="description" content="Resolve AI Bridge (nle-agent-bridge): 25 bounded MCP tools for DaVinci Resolve Studio with allowlist, plan-then-execute, SQLite journal, idempotency, and post-write verification.">
+  <meta name="color-scheme" content="light dark">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5fa8'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../assets/css/site.css">
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="site">
+    <div class="wrap">
+      <a class="name" href="../index.html">Jeremy Sauber</a>
+      <nav aria-label="Main">
+        <ul>
+        <li><a href="../index.html">Home</a></li>
+        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
+        <li><a href="../how-i-work.html">How I work</a></li>
+        <li><a href="../contact.html">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+  <main id="main">
+    <div class="wrap">
+      <h1>Resolve AI Bridge</h1>
+      <p class="lede">A published Python library and stdio MCP server exposing 25 bounded tools to DaVinci Resolve Studio, designed so an AI agent can read, plan, and execute verified edits without arbitrary script execution.</p>
+
+      <dl class="facts">
+        <dt>Status</dt><dd>Alpha, published November 2026. Live-tested on Resolve Studio 21.0.0.48, Python 3.13, macOS arm64.</dd>
+        <dt>Code</dt><dd><a href="https://github.com/jts-nyc/nle-agent-bridge">github.com/jts-nyc/nle-agent-bridge</a> (MIT license, zero third-party dependencies)</dd>
+        <dt>MCP surface</dt><dd>25 bounded stdio MCP tools; no arbitrary Lua, Python, or script-execution tool exists.</dd>
+      </dl>
+
+      <div class="prose">
+        <h2>The problem</h2>
+        <p>Connecting an AI agent to complex desktop software through an open script-execution tool makes repeated or unattended edits risky: one mistaken call can corrupt a project or silently fail. Even Resolve Studio 21.1's built-in MCP server routes most work through <code>run_script</code> and <code>run_script_unsafe</code> without project allowlists, write journals, or post-write verification.</p>
+        <p>This bridge applies the same boundary pattern needed in enterprise operational tooling: narrow declared operations, explicit opt-in writes, journaling before mutation, and verification after every write.</p>
+
+        <h2>Safety model (enforced in order)</h2>
+        <ul>
+          <li><strong>Strict argument validation:</strong> unknown fields, wrong types, out-of-range numbers, and invalid enums fail before Resolve is contacted.</li>
+          <li><strong>Default-deny allowlist &amp; open-project check:</strong> out of the box the bridge can touch nothing. Every project read and write requires the project ID to be both allowlisted in config and currently open in Resolve.</li>
+          <li><strong>Double opt-in writes &amp; build pin:</strong> writes require per-project <code>allow_writes</code>, a timeline prefix (default <code>AI_BRIDGE_TEST_</code>), and a calibrated Resolve build. On any uncalibrated build (including 21.1 until recalibrated), writes fail closed with <code>uncalibrated_build</code> while reads still work.</li>
+          <li><strong>Plan, then execute:</strong> <code>execute_*</code> tools accept only a server-issued <code>plan_id</code> from the current session and revalidate the timeline snapshot and media fingerprint immediately before writing.</li>
+          <li><strong>SQLite write journal &amp; idempotency:</strong> intent is written before Resolve is touched. Repeating an idempotency key with the same request replays the stored result; a different request is refused; a failed or interrupted attempt blocks blind automatic retry.</li>
+          <li><strong>Post-write verification:</strong> every write is followed by a re-read confirming what changed and that nothing else did.</li>
+          <li><strong>Fenced file reads:</strong> MIDI files are restricted to configured roots, symlinks resolved, 2 MB cap, SHA-256 recorded in the plan.</li>
+        </ul>
+
+        <h2>How it was verified</h2>
+        <ul>
+          <li>Offline unit test suite (runs without connecting to Resolve) plus <code>resolve-bridge doctor --json</code> environment diagnostics.</li>
+          <li>Live trials on Resolve Studio 21.0.0.48 covering timeline and media reads, clip append, markers, test-timeline creation, project save and <code>.drp</code> backup, and a Fusion lower-third recipe, verifying replay idempotency and stale-plan rejection.</li>
+          <li>Eight live probes establishing undocumented Resolve behaviors (including exclusive source-end frame indexing) that drive the build-pin requirement.</li>
+        </ul>
+
+        <h2>What is unfinished and out of scope</h2>
+        <ul>
+          <li>No delete, ripple, overwrite, relink, or render operations are implemented.</li>
+          <li><code>.drp</code> backup archives are checked for integrity, but restoring a backup has not been tested.</li>
+          <li>Windows and Linux paths exist in code but are untested; live tests ran on macOS arm64 only.</li>
+          <li>The MIDI piano-roll tool has run only against fakes; Resolve 21.1 stays read-only until recalibration passes.</li>
+        </ul>
+      </div>
+    </div>
+  </main>
+  <footer class="site">
+    <div class="wrap">
+      <p>Jeremy Sauber · <a href="mailto:js307@fordham.edu">js307@fordham.edu</a> · <a href="https://www.linkedin.com/in/jeremysauber">LinkedIn</a></p>
+      <p>Updated 9 December 2026. Static HTML and CSS; no cookies, tracking, or external requests.</p>
+    </div>
+  </footer>
+</body>
+</html>
