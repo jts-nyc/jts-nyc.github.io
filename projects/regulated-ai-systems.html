@@ -1,41 +1,36 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Regulated-Data AI Systems | Jeremy Sauber</title>
-  <meta name="description" content="An attendance reminder needs a reason to contact a family. Does the drafting tool need a name, a full record or an address?">
-  <meta property="og:title" content="Regulated-Data AI Systems | Jeremy Sauber">
-  <meta property="og:description" content="An attendance reminder needs a reason to contact a family. Does the drafting tool need a name, a full record or an address?">
-  <meta property="og:url" content="https://jts-nyc.github.io/projects/regulated-ai-systems.html">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://jts-nyc.github.io/projects/regulated-ai-systems.html">
-  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/site.css">
-
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="../index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
-<nav aria-label="Main"><a href="../projects/index.html" aria-current="true">Work</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
-<main class="wrap" id="main">
-
-<section class="casehead"><div><a class="label" href="index.html">← Work / 03 / Data privacy</a><h1>Regulated-Data AI Systems</h1><p>An attendance reminder needs a reason to contact a family. Does the drafting tool need a name, a full record or an address?</p></div>
-<img src="../assets/regulated-ai-systems.svg" width="640" height="400" alt=""></section>
-
-<article>
-<section><h2>Start with the decision</h2><div><div class="label">01 / Ledger</div><p>Take an excused absence. The useful outcome is to suppress the reminder before anyone drafts it. That led me to a design where rules decide whether to contact someone, a template supplies the starting point and staff review the wording.</p>
-<p>My early idea was to hide names. Small classes made the weakness obvious. A few details can identify someone even when the name is gone. I changed the question to what each step actually needs to know.</p>
-<p>The reviewed Ledger prototype scanned prompts for emails, phone numbers and identifiers. It lacked database row isolation and a separate sender process. I tested those ideas in <a href="purpose-gate.html">separate access and approval prototypes</a>.</p></div></section>
-<section><h2>Keep a local checkpoint</h2><div><div class="label">02 / Sentinel Gateway</div>
-<p>Before a document moves to a shared workflow, local code cleans the input and checks for sensitive material. A classifier and a second detector flag suspicious content. If classification fails, the item goes to review.</p>
-<p>Keeping sensitive material on the device shifts work to local hardware and creates a review queue. The detectors disagreed on some test examples. I wouldn’t use a clean score alone to authorize sharing.</p></div></section>
-<section><h2>Build a test district</h2><div><div class="label">03 / Sandbox District</div><p>I wanted repeatable tests before putting a tool near a real roster. The generator creates fictional students, grades, submissions and multilingual messages. A fixed seed gives the next run the same records.</p>
-<p>One test puts recognizable strings in records that should stay out of the workflow. If a string appears downstream, the test catches the leak. That checks known examples and leaves gaps wherever the fixture misses a real situation.</p>
-<p>These are private prototypes. Synthetic tests establish specific behavior under test conditions. They don’t establish legal compliance or readiness for deployment.</p></div></section>
-</article>
-<div class="next"><div class="label">Next case</div><a href="purpose-gate.html">Purpose-Bound Agent Access →</a></div>
-</main>
-<footer class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
-<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Regulated-data AI projects | Jeremy Sauber</title>
+<meta name="description" content="A synthetic attendance case and three experiments in limiting what an AI assistant sees.">
+<meta property="og:title" content="Regulated-data AI projects | Jeremy Sauber">
+<meta property="og:description" content="A synthetic attendance case and three experiments in limiting what an AI assistant sees.">
+<meta property="og:url" content="https://jts-nyc.github.io/projects/regulated-ai-systems.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jts-nyc.github.io/projects/regulated-ai-systems.html">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css">
+</head><body class="inside">
+<a href="#main" class="skip">Skip to content</a>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact ↗</a></nav></header>
+<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Data boundaries</span></div><h1>The absence was excused.</h1>
+<p>A reminder to the family would be a mistake.</p>
+<p>So why ask an AI to draft one?</p>
+<p>In this fictional attendance case, the first decision is whether there’s any reason to contact home. Once the rule says no, the writing tool has no job to do.</p>
+<h2>I started by hiding names</h2>
+<p>Then I thought about a small class. How many people could fit a description like “the only bass player in the Tuesday group”? I could strip out every name and a teacher might still know exactly who I meant.</p>
+<p>I went back to ask what each step needed to see. I explored that question in three separate prototypes.</p>
+<h2>Ledger</h2>
+<p>For an eligible reminder, start with a template and let a staff member review the wording. The version I reviewed could scan prompts for email addresses, phone numbers and identifiers. It still lacked database rules to isolate individual records and a separate service to send messages.</p>
+<p>I tried those ideas in <a href="purpose-gate.html">a different prototype</a>.</p>
+<h2>Sentinel Gateway</h2>
+<p>I tried checking documents locally before sharing them. Two detectors disagreed on some of the examples. When classification failed, the item went to a person for review.</p>
+<p>That means somebody has a queue to work through. I’d want to know how often the checks interrupt people and what they miss before I asked a team to rely on them.</p>
+<h2>Sandbox District</h2>
+<p>I needed to be able to run the same mistake twice. This generator makes up students, grades, submissions and messages in several languages. Give it the same starting number and it produces the same district.</p>
+<p>I put a recognizable string in a record the next step should never see. If the string turns up downstream, I know I let something through. A clean run only tells me about the examples I thought to include.</p>
+<p>These are private experiments with synthetic cases. I haven’t established legal compliance or readiness for deployment.</p>
+<p><a href="../how-i-work.html">How I make product decisions</a></p></article></main>
+<footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
 </body></html>

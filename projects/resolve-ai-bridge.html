@@ -1,47 +1,40 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Resolve AI Bridge | Jeremy Sauber</title>
-  <meta name="description" content="Two people can work on a cut at once. An AI assistant needs to notice when its plan has gone stale.">
-  <meta property="og:title" content="Resolve AI Bridge | Jeremy Sauber">
-  <meta property="og:description" content="Two people can work on a cut at once. An AI assistant needs to notice when its plan has gone stale.">
-  <meta property="og:url" content="https://jts-nyc.github.io/projects/resolve-ai-bridge.html">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://jts-nyc.github.io/projects/resolve-ai-bridge.html">
-  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script defer src="../assets/timeline.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="../index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
-<nav aria-label="Main"><a href="../projects/index.html" aria-current="true">Work</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
-<main class="wrap" id="main">
-
-<section class="casehead"><div><a class="label" href="index.html">← Work / 02 / Video production</a><h1>Resolve AI Bridge</h1><p>Two people can work on a cut at once. An AI assistant needs to notice when its plan has gone stale.</p></div>
-<img src="../assets/resolve-ai-bridge.svg" width="640" height="400" alt=""></section>
-
-<section class="lab" id="edit-lab">
- <div class="label">Timeline simulation / No connection to Resolve</div>
- <h2>Will the edit still fit?</h2>
- <p>Plan to append the final shot. Try moving the interview before applying the plan.</p>
- <div class="timeline"><span>Wide</span><span>Interview</span><span id="last">+ Close-up</span></div>
- <div class="controls"><button class="cta" id="plan">Plan append</button><button id="move">Move interview</button><button id="apply" disabled>Apply plan</button><button id="reset">Reset</button></div>
- <p role="status" id="status">The timeline has two clips.</p>
- <noscript>Enable JavaScript to try the edit simulation.</noscript>
-</section>
-<article>
-<section><h2>The decision</h2><div><p>When an editor moves a clip, a perfectly valid instruction can become the wrong edit. I chose a small vocabulary of operations for DaVinci Resolve Studio. An agent can inspect the timeline, plan an append and ask the bridge to execute that specific plan.</p>
-<p>The cost is coverage. Each new operation needs validation and a way to check the result. The public alpha offers 14 read and planning tools and 11 write tools through the Model Context Protocol (MCP).</p>
-<a class="go" href="https://github.com/jts-nyc/nle-agent-bridge">View the MIT-licensed code ↗</a></div></section>
-<section><h2>Before and after</h2><div><p>The bridge starts with an empty list of allowed projects. Writes require permission for the open project, an eligible timeline and a calibrated software build.</p><p>Before an append, the bridge compares the current timeline and media with the saved plan. It records intent in SQLite, performs the edit and reads back the result. Repeating the same successful request with the same key returns the stored result. An interruption calls for inspection.</p></div></section>
-<section><h2>Where it works</h2><div><p>Live trials used Resolve Studio 21.0.0.48 on Apple silicon with Python 3.13. They covered reading media, appending clips, adding markers, saving a backup and creating a Fusion lower third. The bridge refused stale plans.</p>
-<p>Other builds remain read-only until recalibrated. Backup restoration, Windows and Linux remain untested. The MIDI piano roll has run against test doubles. There’s no automatic rollback or render tool.</p></div></section>
-</article>
-<div class="next"><div class="label">Next case</div><a href="regulated-ai-systems.html">Regulated-Data AI Systems →</a></div>
-</main>
-<footer class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
-<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Resolve AI Bridge | Jeremy Sauber</title>
+<meta name="description" content="An experiment with editing software, an AI assistant and the frame that went missing.">
+<meta property="og:title" content="Resolve AI Bridge | Jeremy Sauber">
+<meta property="og:description" content="An experiment with editing software, an AI assistant and the frame that went missing.">
+<meta property="og:url" content="https://jts-nyc.github.io/projects/resolve-ai-bridge.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jts-nyc.github.io/projects/resolve-ai-bridge.html">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/timeline.js"></script>
+</head><body class="inside">
+<a href="#main" class="skip">Skip to content</a>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact ↗</a></nav></header>
+<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Resolve AI Bridge</span></div><h1>Where does frame 200 go?</h1>
+<p>I passed a start of 100 and an end of 200 to DaVinci Resolve’s editing API. Would you expect 100 frames or 101?</p>
+<p>I got <strong>100</strong>. The last frame in the shot was 199.</p>
+<p>The example that shipped with the software suggested I’d get the extra frame. I tried eight cuts in Resolve Studio 21.0.0.48. Each one stopped just short of the end number. <a href="https://github.com/jts-nyc/nle-agent-bridge/blob/main/docs/RECALIBRATION.md">Here are the measurements.</a></p>
+<p>That’s one reason my AI editing assistant starts out read-only on an unfamiliar build of Resolve.</p>
+<section id="edit-lab" class="lab" aria-label="Edit simulator">
+<h2>Now move the interview</h2>
+<p>Plan a close-up after the interview. Then move the interview and try applying your plan.</p>
+<div class="timeline"><span>Wide</span><span>Interview</span><span id="last">+ Close-up</span></div>
+<div class="controls"><button type="button" id="plan">Plan append</button><button type="button" id="move">Move interview</button><button type="button" id="apply" disabled>Apply plan</button><button type="button" id="reset">Reset</button></div>
+<p id="status" role="status">Enable JavaScript to try the timeline.</p></section>
+<p>This little timeline runs in your browser. It has no connection to Resolve.</p>
+<p>The assistant should stop when the cut changes. Make a fresh plan and try again.</p>
+<h2>Inside Resolve AI Bridge</h2>
+<p>I start with an empty list of projects the agent can change. For an allowed project, the bridge checks the timeline and the source media against the saved plan just before the edit.</p>
+<p>It records the request in SQLite, makes the edit and reads back the result. Repeat a successful request with the same key and you get the saved answer. If the edit was interrupted, inspect the timeline before deciding what to do next. There’s no automatic undo.</p>
+<h2>The title that disappeared</h2>
+<p>One of the strangest results came from Fusion. I could read back a perfectly good set of instructions for a title. In the rendered frame I saw plain footage. The fix on this build was to load the clip on the Fusion page before editing it.</p>
+<p>I can check the instructions all day. Eventually I have to look at the picture.</p>
+<p><a href="https://github.com/jts-nyc/nle-agent-bridge/blob/main/docs/RECALIBRATION.md">Read the calibration notes</a> · <a href="https://github.com/jts-nyc/nle-agent-bridge">Get the MIT-licensed alpha</a></p>
+<p>Live tests used Apple silicon, Python 3.13 and Resolve Studio 21.0.0.48. They covered media reads, appends, markers, a backup save and a Fusion lower third. Backup restoration, Windows and Linux are untested. The bridge has no render tool.</p>
+<p><a href="purpose-gate.html#approval">Next, change an approved reply</a></p></article></main>
+<footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
 </body></html>

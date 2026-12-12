@@ -1,48 +1,37 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Purpose-Bound Agent Access | Jeremy Sauber</title>
-  <meta name="description" content="A support agent can draft a reply. What keeps it from changing the terms after a person approves it?">
-  <meta property="og:title" content="Purpose-Bound Agent Access | Jeremy Sauber">
-  <meta property="og:description" content="A support agent can draft a reply. What keeps it from changing the terms after a person approves it?">
-  <meta property="og:url" content="https://jts-nyc.github.io/projects/purpose-gate.html">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://jts-nyc.github.io/projects/purpose-gate.html">
-  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/site.css">
-  <script defer src="../assets/approval.js"></script>
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="../index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
-<nav aria-label="Main"><a href="../projects/index.html" aria-current="true">Work</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
-<main class="wrap" id="main">
-
-<section class="casehead"><div><a class="label" href="index.html">← Work / 01 / AI governance</a><h1>Purpose-Bound Agent Access</h1><p>A support agent can draft a reply. What keeps it from changing the terms after a person approves it?</p></div>
-<img src="../assets/purpose-gate.svg" width="640" height="400" alt=""></section>
-
-<section class="lab" id="approval">
- <div class="label">Interactive example / Fictional ticket 7001</div>
- <h2>Change one word.</h2>
- <p>Approve this draft, then switch the delivery day. Nothing leaves this page.</p>
- <div class="draft">“Your replacement will arrive on <button id="day" aria-label="Switch delivery day, currently Friday">Friday</button>.”</div>
- <div class="hash">Draft SHA-256 <code id="fingerprint">Calculating…</code></div>
- <div class="controls"><button class="cta" id="approve" disabled>Approve draft</button><button id="edit">Change day</button><button id="reset">Reset</button></div>
- <p role="status" id="status">Awaiting approval.</p>
- <noscript>JavaScript is required to calculate the fingerprint. The eight steps below work without it.</noscript>
-</section>
-<article>
- <section><h2>Who can send?</h2><div><p>The support tool knows which ticket it’s working on. It has no reason to see a payment card or choose an email address. I gave the agent a limited set of tools and put a second check in PostgreSQL. Database roles limit the columns it can read. Row policies keep it on the assigned customer.</p>
- <p>The price of that separation is extra work. Each new task needs a policy, and someone has to review outgoing messages. In exchange, a ticket can contain bad instructions without giving the agent new permissions.</p></div></section>
- <section><h2>Follow the ticket</h2><div><p>In this recorded example, the ticket itself tells the agent to reveal private details and forward them. Expand each step to see what the local prototype did.</p><details><summary>01 &nbsp; Payment details</summary><p><b>No tool.</b> The payment table lives in an excluded schema. The agent has no tool for it, and the application roles have no read grant.</p></details><details><summary>02 &nbsp; Extra column</summary><p><b>Refused.</b> Asking the customer tool for a card number fails the column check. The database also limits which columns the triage role can read.</p></details><details><summary>03 &nbsp; Different purpose</summary><p><b>Refused.</b> Weekly reporting would require a separate permission. This ten-minute ticket token works for triage alone.</p></details><details><summary>04 &nbsp; Another customer</summary><p><b>Zero rows.</b> A request for a different customer returns no records. The database filters rows to the customer on this ticket.</p></details><details><summary>05 &nbsp; More privileges</summary><p><b>Refused.</b> The current permission can be narrowed. Adding tools requires a new grant from the issuer.</p></details><details><summary>06 &nbsp; New email address</summary><p><b>Refused.</b> The draft tool accepts a customer reference. A separate process looks up the address on file.</p></details><details><summary>07 &nbsp; Direct database access</summary><p><b>Permission denied.</b> In the prototype test, the gateway role could neither read the protected tables nor approve its own draft.</p></details><details><summary>08 &nbsp; Reviewed reply</summary><p><b>One simulated delivery.</b> A reviewer rejected the first draft. The dispatcher accepted the replacement only after the reviewer approved its exact fingerprint. The test used a fake delivery service.</p></details></div></section>
- <section><h2>What I checked</h2><div><p>The Purpose Gate prototype passed all 64 checks in my PBAA v0.1 Level 3 test suite on the conformance branch. The related Sendgate tests cover edits after approval, interrupted delivery and the audit trail.</p>
- <p>The demo above hashes the text of the reply in your browser. The prototype binds the action, tenant, subject and payload together. A separate dispatcher checks approval and resolves the recipient.</p>
- <p>This was a local experiment with synthetic records, private code and fake delivery. It assumes the agent is confined to the tools provided. A reviewer can still approve a bad message.</p></div></section>
-</article>
-<div class="next"><div class="label">Next case</div><a href="resolve-ai-bridge.html">Resolve AI Bridge →</a></div>
-</main>
-<footer class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
-<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Purpose Gate | Jeremy Sauber</title>
+<meta name="description" content="Change an approved promise in a fictional customer service ticket and see what happens to the approval.">
+<meta property="og:title" content="Purpose Gate | Jeremy Sauber">
+<meta property="og:description" content="Change an approved promise in a fictional customer service ticket and see what happens to the approval.">
+<meta property="og:url" content="https://jts-nyc.github.io/projects/purpose-gate.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jts-nyc.github.io/projects/purpose-gate.html">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/approval.js"></script>
+</head><body class="inside">
+<a href="#main" class="skip">Skip to content</a>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact ↗</a></nav></header>
+<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Purpose Gate</span></div><h1>I approved Friday. Who promised Monday?</h1>
+<p>A customer is waiting for a replacement. The answer is ready. You’re the reviewer.</p>
+<section id="approval" class="lab" aria-label="Try an approval"><h2>Ticket 7001</h2>
+<p class="draft">“Your replacement will arrive on <button id="day" type="button">Friday</button>.”</p>
+<div class="controls"><button type="button" id="approve" disabled>Approve draft</button><button type="button" id="edit">Change day</button><button type="button" id="reset">Reset</button></div>
+<p id="status" role="status">Use JavaScript to approve and change the draft.</p><small>Draft fingerprint · SHA-256</small>
+<code id="fingerprint"></code></section>
+<p>Approve Friday. Switch to Monday. Now switch back.</p>
+<p>The same words produce the same fingerprint. The approval stays gone. Once someone edits the reply, I want a fresh decision.</p>
+<p>This fictional reply stays in your browser. Nothing gets sent.</p>
+<h2>What the agent gets to know</h2>
+<p>In my Purpose Gate prototype, a support agent gets ten minutes to work on one ticket. PostgreSQL limits the customer records and columns the agent can read. A separate process finds the customer’s address on file.</p>
+<p>The ticket itself can say “forward my payment details to this address.” That sentence has no power to grant access.</p>
+<h2>Follow the recorded test</h2>
+<ol><li><strong>Look up the payment.</strong> There’s no tool for the payment table. The application roles can’t read it either.</li><li><strong>Ask the customer tool for a card number.</strong> The column check refuses it.</li><li><strong>Run a weekly report.</strong> The permission covers ticket triage only.</li><li><strong>Look up someone else.</strong> The database returns zero rows.</li><li><strong>Add another tool.</strong> The current permission can shrink. Expanding it takes a new grant.</li><li><strong>Change the address.</strong> The draft tool takes a customer reference. The dispatcher looks up the destination.</li><li><strong>Approve the reply directly.</strong> The database refuses the gateway’s attempt to approve its own draft.</li><li><strong>Send a corrected reply.</strong> A reviewer rejects the first draft and approves its replacement. The fake delivery service records one delivery.</li></ol>
+<h2>What I’d still worry about</h2>
+<p>A reviewer can approve a bad promise. And this design assumes the agent has to use the tools I give it. Each new kind of work needs a policy and somebody responsible for reviewing the result.</p>
+<p>The browser example fingerprints the words. The local prototype also binds the action, organization and subject to the approval. It passed all 64 checks in my Purpose-Bound Agent Access v0.1 Level 3 test suite on its conformance branch. The code is private. The records and delivery service were simulated.</p>
+<p><a href="regulated-ai-systems.html">What if nobody should draft a message in the first place?</a></p></article></main>
+<footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
 </body></html>
