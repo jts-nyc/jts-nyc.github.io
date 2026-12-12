@@ -1,49 +1,76 @@
-<!doctype html>
-<html lang="en">
-<head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Selected work | Jeremy Sauber</title>
-  <meta name="description" content="Interactive AI prototypes, an open-source bridge to DaVinci Resolve and a playable MIDI tool.">
-  <meta property="og:title" content="Selected work | Jeremy Sauber">
-  <meta property="og:description" content="Interactive AI prototypes, an open-source bridge to DaVinci Resolve and a playable MIDI tool.">
-  <meta property="og:url" content="https://jts-nyc.github.io/projects/">
-  <meta property="og:type" content="website">
-  <link rel="canonical" href="https://jts-nyc.github.io/projects/">
-  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="../assets/css/site.css">
-
-</head>
-<body>
-<a class="skip" href="#main">Skip to content</a>
-<header class="wrap"><a class="brand" href="../index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
-<nav aria-label="Main"><a href="../projects/index.html" aria-current="page">Work</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
-<main class="wrap" id="main">
-
-<section class="heading"><div class="label">Project index / 01–04</div><h1>Selected <em>work.</em></h1><p>Try an approval, plan an edit or play a part. Each case explains the decisions I made and where the evidence ends.</p></section>
-<section class="all" aria-label="Projects"><div class="cards"><a class="card" href="../projects/purpose-gate.html">
-    <img width="640" height="400" src="../assets/purpose-gate.svg" alt="">
-    <div class="label">01 / AI governance</div>
-    <h3>Purpose-Bound Agent Access</h3><p>Approve a reply, then change a word. See what happens to your approval.</p>
-    <span class="go">Try the demo <span aria-hidden="true">→</span></span>
-  </a><a class="card" href="../projects/resolve-ai-bridge.html">
-    <img width="640" height="400" src="../assets/resolve-ai-bridge.svg" alt="">
-    <div class="label">02 / Video production</div>
-    <h3>Resolve AI Bridge</h3><p>Plan a cut in DaVinci Resolve. What if the editor moves a clip before the agent acts?</p>
-    <span class="go">Plan an edit <span aria-hidden="true">→</span></span>
-  </a><a class="card" href="../projects/regulated-ai-systems.html">
-    <img width="640" height="400" src="../assets/regulated-ai-systems.svg" alt="">
-    <div class="label">03 / Data privacy</div>
-    <h3>Regulated-Data AI Systems</h3><p>An attendance note started a much bigger question about who gets to see what.</p>
-    <span class="go">Read the case <span aria-hidden="true">→</span></span>
-  </a><a class="card" href="https://jts-nyc.github.io/MIDI-HERO/">
-    <img width="640" height="400" src="../assets/midi-hero.svg" alt="">
-    <div class="label">04 / Music education</div>
-    <h3>MIDI Hero</h3><p>Pick a part and play along. The other instruments in your MIDI file become the band.</p>
-    <span class="go">Play MIDI Hero <span aria-hidden="true">↗</span></span>
-  </a></div></section>
-<p class="small">MIDI Hero opens as a standalone game. Use a computer with Chrome, Firefox or Edge. <a href="https://github.com/jts-nyc/MIDI-HERO">See its source on GitHub ↗</a></p>
-</main>
-<footer class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
-<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+<!DOCTYPE html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Selected work | Jeremy Sauber</title>
+<meta name="description" content="Play a keyboard part, revise a reply, interrupt an edit or inspect a synthetic AI trace.">
+<meta property="og:title" content="Selected work | Jeremy Sauber">
+<meta property="og:description" content="Play a keyboard part, revise a reply, interrupt an edit or inspect a synthetic AI trace.">
+<meta property="og:url" content="https://jts-nyc.github.io/projects/index.html">
+<meta property="og:type" content="website">
+<link rel="canonical" href="https://jts-nyc.github.io/projects/index.html">
+<link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/trace.js"></script>
+</head><body class="inside">
+<a href="#main" class="skip">Skip to content</a>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html" aria-current="page">Projects</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact ↗</a></nav></header>
+<main id="main"><article class="page"><div class="folio"><a href="../index.html">← Desk</a><span>Index</span></div><h1>Things you can try</h1>
+<p class="jump"><a href="#trace">Jump to the trace viewer ↓</a> &nbsp; <a href="../index.html#listen">Drum lesson ↗</a></p>
+<h2>Play one part. Keep the band.</h2>
+<p>I built <a href="https://jts-nyc.github.io/MIDI-HERO/">MIDI Hero</a> around the 25 keys I had to work with in a music classroom. Pick a part from a MIDI file and the other instruments play along. Play for a score and every missed note leaves a little hole in the arrangement.</p>
+<p>Use a typing keyboard or a MIDI controller in Chrome, Edge or Firefox on a computer. Your file stays in the browser.</p>
+<p><a href="https://jts-nyc.github.io/MIDI-HERO/">Play MIDI Hero</a> · <a href="https://github.com/jts-nyc/MIDI-HERO">Read the code</a></p>
+<h2>Interrupt an edit</h2>
+<p>Give an AI assistant a simple job in DaVinci Resolve. Add a close-up after an interview. While it’s getting ready, move the interview.</p>
+<p><a href="resolve-ai-bridge.html#edit-lab">Try the timeline simulation</a> · <a href="https://github.com/jts-nyc/nle-agent-bridge/blob/main/docs/RECALIBRATION.md">See the eight cuts I measured in Resolve</a></p>
+<h2>Change a promise</h2>
+<p>A support agent drafts a perfectly reasonable reply. You approve it. Then one word changes.</p>
+<p><a href="purpose-gate.html#approval">Edit the delivery date</a></p>
+<h2>Follow a reminder that never gets sent</h2>
+<p>A student’s absence was excused. How many people and systems need to see the student’s record to decide what happens next?</p>
+<p><a href="regulated-ai-systems.html">Walk through a fictional attendance case</a></p>
+<p></p>
+<section id="trace" aria-labelledby="trace-title">
+  <p class="tr-slug">Synthetic activity log <span>03:04</span></p>
+  <h2 id="trace-title">Where did 43 seconds go?</h2>
+  <p>An AI task took 184 seconds. Two requests spent 41 and 26 seconds under review. That sounds like 67 seconds until you line them up.</p>
+  <figure aria-label="Two approvals overlap for 18 seconds, from 1:28 to 1:46. The recording has six gaps.">
+    <div class="tr-scale" aria-hidden="true"><span>0:00</span><span>1:00</span><span>2:00</span><span>3:04</span></div>
+    <div class="tr-strip" aria-hidden="true">
+      <svg viewBox="0 0 184 98" preserveAspectRatio="none" focusable="false">
+        <path class="tr-lines" d="M0 0H184 M0 31H184 M0 62H184 M0 98H184 M60 0V98 M120 0V98"/>
+        <g class="tr-approvals">
+          <rect data-event="Approval A" x="65" width="41" y="5" height="21"/>
+          <rect data-event="Approval B" x="88" width="26" y="36" height="21"/>
+        </g>
+        <g class="tr-work">
+          <rect data-event="Read 1" x="4" width="11" y="71" height="17"/>
+          <rect data-event="Read 2" x="27" width="9" y="71" height="17"/>
+          <rect data-event="Read 3" x="42" width="13" y="71" height="17"/>
+          <rect data-event="Timing check" x="102" width="57" y="71" height="17"/>
+          <rect data-event="Edit" x="116" width="19" y="90" height="5"/>
+          <rect data-event="Compaction" x="147" width="4" y="90" height="5"/>
+          <rect data-event="Artifact check" x="167" width="14" y="71" height="17"/>
+        </g>
+        <path class="tr-overlap" d="M88 5h18v21H88z M88 36h18v21H88z"/>
+        <path class="tr-mark" d="M88 3V59 M106 3V59"/>
+      </svg>
+      <span class="tr-a">A · 41s</span><span class="tr-b">B · 26s</span>
+      <span class="tr-pencil">18s shared</span>
+      <i class="tr-head" hidden></i>
+    </div>
+    <div class="tr-control" hidden>
+      <label for="trace-position">Inspect the activity log, in seconds</label>
+      <input type="range" id="trace-position" min="0" max="184" step="1" value="96" aria-describedby="trace-help">
+      <div class="tr-reading"><b id="trace-stamp">01:36</b> <span id="trace-reading"></span></div>
+      <div class="tr-jumps"><button type="button" id="trace-overlap">Find overlap</button><button type="button" id="trace-gap">Next gap</button></div>
+      <span id="trace-help">Drag or use the arrow keys. The green marks show recorded work.</span>
+      <span class="tr-sr" id="trace-announce" role="status"></span>
+    </div>
+    <figcaption><b>41 + 26 − 18 = 49 seconds</b> under review. Both requests were open from 1:28 to 1:46. The timing check started while both were still open.</figcaption>
+  </figure>
+  <p>That leaves 92 seconds of recorded work outside review and <strong>43 seconds in six gaps</strong>. Silence in a log can mean the recorder missed something. Before I try to speed up the model, I’d find out what happened in those gaps.</p>
+  <p class="tr-source">I built a trace viewer to spot overlaps like this. Every event here is fictional.</p>
+</section></article></main>
+<footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
 </body></html>

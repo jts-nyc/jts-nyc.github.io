@@ -1,11 +1,13 @@
 # Jeremy Sauber
 
-Personal site at <https://jts-nyc.github.io/>. Open `index.html` directly in a modern browser. No build tools, web fonts, tracking, network calls on load or third-party scripts.
+Static portfolio at <https://jts-nyc.github.io/>. No build step, third-party scripts, cookies, remote fonts or analytics. Open the homepage or serve the files over HTTPS for Web Crypto.
 
-## Before publishing
+## What to check
 
-- Check the home page with keyboard and touch. Pads 1 through 8 should play only on request. Cycle Sound and Level, then start and stop the riff. Check reduced motion and the narrow layout.
-- In Purpose-Bound Agent Access, approve the fictional draft, switch the day and confirm the fingerprint changes and approval expires. Changing it back still requires a new approval. The browser needs Web Crypto, available on HTTPS.
-- In Resolve AI Bridge, plan an append and move the interview. Applying should stop. Replan and apply to append once. Reset restores two clips.
-- With JavaScript off, check navigation, project descriptions and all eight disclosure rows. The demos are illustrations, with no transport, database or connection to Resolve.
-- Check the MIDI Hero link on a laptop or desktop. Keep this site static and keep all private research and evidence out of this repository.
+1. Start either take, switch, play bar 3, then stop. No autoplay. The two original synthetic files were identical. Both controls use the same 24 kHz mono WAV. At 100 BPM a four-click count-in puts bar 3 at 7.2–9.6 seconds.
+2. Expand the result without playing audio. Ensure all navigation still works with scripting disabled.
+3. On the project index, scrub the activity log. At 102 seconds both approvals overlap with another task. The six unobserved intervals total 43 seconds. This is a fictional fixture.
+4. Under Purpose Gate, approve Friday and switch to Monday. Returning the original text restores its digest. A fresh decision is required. Nothing gets sent.
+5. In the timeline, plan and move the interview. Applying the stale plan should stop. Plan again, apply and reset. The simulation has no access to editing software.
+
+The illustrations and playback controls are part of this site. Audio is computer-generated. No personal activity records or student recordings belong here.
