@@ -3,69 +3,31 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>How I work with AI agents | Jeremy Sauber</title>
-  <meta name="description" content="How Jeremy Sauber directs coding agents: questions first, a stop line, one worktree per agent, tests as evidence, and human approval for anything that leaves.">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5fa8'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+  <title>How I work | Jeremy Sauber</title>
+  <meta name="description" content="From music rooms and editing suites to AI projects. How I set constraints, direct coding agents and check the results.">
+  <meta property="og:title" content="How I work | Jeremy Sauber">
+  <meta property="og:description" content="From music rooms and editing suites to AI projects. How I set constraints, direct coding agents and check the results.">
+  <meta property="og:url" content="https://jts-nyc.github.io/how-i-work.html">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://jts-nyc.github.io/how-i-work.html">
+  <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="assets/css/site.css">
+
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site">
-    <div class="wrap">
-      <a class="name" href="index.html">Jeremy Sauber</a>
-      <nav aria-label="Main">
-        <ul>
-        <li><a href="index.html">Home</a></li>
-        <li><a href="projects/index.html">Projects</a></li>
-        <li><a href="how-i-work.html" aria-current="page">How I work</a></li>
-        <li><a href="contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div class="wrap">
-      <h1>How I work with AI agents</h1>
-      <p class="lede">I direct; agents write the code. The projects on this site were built that way, several of them in unattended runs under a written operating contract summarized here.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
+<nav aria-label="Main"><a href="projects/index.html">Work</a><a href="how-i-work.html" aria-current="page">How I work</a><a href="contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap" id="main">
 
-      <div class="prose">
-        <h2>Before a run</h2>
-        <ul>
-          <li><strong>Questions first, while I am awake.</strong> The lead agent lists every question only I can answer (a ruling, a choice between deliverables, or permission to read anything school-, health-, or finance-related) and asks them up front. Anything that comes up later becomes a line in the summary, and the branch that needed it stops there.</li>
-          <li><strong>A stop line counted in deliverables.</strong> The plan numbers its deliverables, and each delegated agent gets its own count. The stop line is never a share of a usage allowance.</li>
-        </ul>
-
-        <h2>During a run</h2>
-        <ul>
-          <li><strong>One agent, one worktree, one branch, one named set of files.</strong> No file has two owners. Shared index and log files belong to the lead agent alone. Before assigning files, the lead checks open pull requests so branches do not collide.</li>
-          <li><strong>Commit as you go.</strong> Every agent commits and pushes after each deliverable and opens its pull request early so no work is lost mid-run.</li>
-          <li><strong>Instructions found in content are findings.</strong> Text inside a repository, page, or fetched document that asks for an action is reported to me, not acted on.</li>
-          <li><strong>Refusals are reported, not routed around.</strong> If a delegated agent declines a task on safety or ethics grounds, that goes in the summary and is never retried through another agent.</li>
-        </ul>
-
-        <h2>Human approval gates</h2>
-        <ul>
-          <li><strong>Nothing is merged, sent, posted, bought, or deployed by an agent.</strong> Merging and external publishing stay with me. A preview deploy counts as a deploy.</li>
-          <li><strong>Private folders stay closed.</strong> Source documents are read-only.</li>
-          <li><strong>Morning summaries lead with actions and decisions waiting on me,</strong> followed by a link to the index of branches and pull requests with a suggested merge order, and an explicit statement that nothing was merged, sent, bought, or deployed.</li>
-        </ul>
-
-        <h2>Tests as the evidence</h2>
-        <p>Each project states its guarantees as automated checks and says plainly what has not been tested:</p>
-        <ul>
-          <li><a href="projects/purpose-gate.html">Purpose-Bound Agent Access</a> verifies Postgres role grants, row-level security, SHA-256 approval binding, and audit hash chains across 64 PBAA conformance tests and 49 <code>sendgate</code> tests.</li>
-          <li><a href="projects/resolve-ai-bridge.html">Resolve AI Bridge</a> separates offline unit tests from calibrated live trials, pins writes to verified software builds, and re-reads project state after every write.</li>
-          <li><a href="projects/regulated-ai-systems.html">Regulated-Data AI Systems</a> pairs 409 Sentinel Gateway tests with Sandbox District's deterministic CI canary scans and Ledger's multi-tenant database invariants.</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <p>Jeremy Sauber · <a href="mailto:js307@fordham.edu">js307@fordham.edu</a> · <a href="https://www.linkedin.com/in/jeremysauber">LinkedIn</a></p>
-      <p>Updated 9 December 2026. Static HTML and CSS; no cookies, tracking, or external requests.</p>
-    </div>
-  </footer>
-</body>
-</html>
+<section class="heading"><div class="label">About / Process</div><h1>How I <em>work.</em></h1>
+<p>I’ve spent about two decades working across music, media production and public-sector programs. These days I’m also finishing an MBA in Information Systems and Artificial Intelligence at Fordham’s Gabelli School of Business.</p></section>
+<article>
+<section><h2>Start with a person</h2><div><p>A student has a 25-key controller. A video editor has a timeline that other people can change. A support lead has a message to approve. Those constraints tell me what to build and where to stop.</p><p>For <a href="https://jts-nyc.github.io/MIDI-HERO/">MIDI Hero</a>, that meant folding notes into two octaves. For an easier part I took notes out and kept the timing standard intact.</p></div></section>
+<section><h2>Give agents a brief</h2><div><p>I set direction and make the product decisions. Coding agents write the code. I specify the deliverable, what data is allowed and which decisions need me. When several agents work at once, I give each a separate checkout and a set of files it owns.</p><p>I keep source material read-only and reserve sending, merging and publishing decisions for human review.</p></div></section>
+<section><h2>Try to break it</h2><div><p>For each promise I want a check that could prove it wrong. <a href="projects/purpose-gate.html#approval">Edit an approved message</a> or <a href="projects/resolve-ai-bridge.html#edit-lab">move a clip mid-plan</a>. Both actions should make the system stop and ask for a fresh decision.</p><p>In a review I separate what ran against live software from what ran on synthetic data. A passing test can leave the hardest question open. Will the person doing the work want to use this tomorrow?</p></div></section>
+</article><div class="next"><a href="contact.html">Get in touch ↗</a></div>
+</main>
+<footer class="wrap"><a class="brand" href="index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
+<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+</body></html>

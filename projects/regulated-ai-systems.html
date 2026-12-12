@@ -4,71 +4,38 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Regulated-Data AI Systems | Jeremy Sauber</title>
-  <meta name="description" content="Sentinel Gateway, Sandbox District, and Ledger: local sanitization, adversarial CI testing, and deterministic-first compliance architecture for regulated data.">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5fa8'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+  <meta name="description" content="An attendance reminder needs a reason to contact a family. Does the drafting tool need a name, a full record or an address?">
+  <meta property="og:title" content="Regulated-Data AI Systems | Jeremy Sauber">
+  <meta property="og:description" content="An attendance reminder needs a reason to contact a family. Does the drafting tool need a name, a full record or an address?">
+  <meta property="og:url" content="https://jts-nyc.github.io/projects/regulated-ai-systems.html">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://jts-nyc.github.io/projects/regulated-ai-systems.html">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
+
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site">
-    <div class="wrap">
-      <a class="name" href="../index.html">Jeremy Sauber</a>
-      <nav aria-label="Main">
-        <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
-        <li><a href="../how-i-work.html">How I work</a></li>
-        <li><a href="../contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div class="wrap">
-      <h1>Regulated-Data AI Systems</h1>
-      <p class="lede">Three linked prototypes built around one operational constraint: adopting AI over messy, regulated records (education, health, financial) without relying on model prompts for compliance or security.</p>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="../index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
+<nav aria-label="Main"><a href="../projects/index.html" aria-current="true">Work</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap" id="main">
 
-      <div class="prose">
-        <h2>1. Sentinel Gateway (input sanitization &amp; routing)</h2>
-        <dl class="facts">
-          <dt>Status</dt><dd>Phases 1 and 2 complete; 409 unit and integration tests passing. Private repository.</dd>
-          <dt>Stack</dt><dd>Python 3.11+, Ollama (<code>gemma3:4b</code>), optional Prompt Guard 2, Presidio PII anonymizer, hash-chained JSONL audit log.</dd>
-        </dl>
-        <ul>
-          <li><strong>Deterministic sanitization:</strong> strips HTML, normalizes Unicode, neutralizes URLs, and re-encodes images to destroy steganography with zero network calls.</li>
-          <li><strong>Local classification with measured model tradeoffs:</strong> runs <code>gemma3:4b</code> locally via Ollama (measured 0.40 s/doc on M1 Max, 4/4 on test cases), paired optionally with Prompt Guard 2 where the worse verdict wins. Testing established that reasoning models fail small classification budgets due to hidden thinking tokens, and any failure fails closed to <code>REVIEW</code>.</li>
-          <li><strong>Sensitivity routing &amp; PII leak guard:</strong> education, health, and financial material stays on-device; non-sensitive content routes to cloud-readable folders wrapped in untrusted-content delimiters, with a regex PII guard blocking raw emails, phone numbers, or SSNs before wiki compilation.</li>
-        </ul>
+<section class="casehead"><div><a class="label" href="index.html">← Work / 03 / Data privacy</a><h1>Regulated-Data AI Systems</h1><p>An attendance reminder needs a reason to contact a family. Does the drafting tool need a name, a full record or an address?</p></div>
+<img src="../assets/regulated-ai-systems.svg" width="640" height="400" alt=""></section>
 
-        <h2>2. Sandbox District (adversarial CI testbed)</h2>
-        <dl class="facts">
-          <dt>Status</dt><dd>Working local generator and HTTP server; unpublished, zero dependencies (Node 20+). Private repository.</dd>
-          <dt>Scale</dt><dd>Default preset generates ~2,660 synthetic students, 6,900 users, 162,000 results, 8,900 student submissions, and 2,400 multilingual guardian messages in ~3 seconds.</dd>
-        </dl>
-        <ul>
-          <li><strong>The adoption bottleneck:</strong> AI-edtech teams cannot access real student data without a signed data-privacy agreement, and existing free rostering sandboxes stop at rosters.</li>
-          <li><strong>Production-shaped APIs:</strong> local OAuth 2.0 server exposing OneRoster 1.2 rostering and gradebook endpoints, a Google Classroom-shaped subset, and SIS-style CSV exports, seeded for byte-identical replay.</li>
-          <li><strong>Adversarial &amp; edge-case coverage:</strong> 14 tagged prompt-injection techniques across student writing and guardian replies in 5 languages, 20 documented real-world school edge cases (custody no-contact flags, mid-year legal name changes, CSV formula names), and an excluded sensitive tier (504/IEP, health, custody) carrying <code>SBX-EXCL-</code> canaries checked automatically in CI.</li>
-        </ul>
-
-        <h2>3. Ledger (deterministic-first outreach &amp; compliance pivot)</h2>
-        <dl class="facts">
-          <dt>Status</dt><dd>Prototype on synthetic data (600 synthetic students, 40 teachers); <strong>no real users or live send provider</strong>. Private repository.</dd>
-          <dt>Design</dt><dd>Rules decide who needs contact; AI drafts optionally from a template; a staff member approves exact text by SHA-256; a separate sender resolves guardian addresses.</dd>
-        </dl>
-        <ul>
-          <li><strong>What changed after reading the statutes:</strong> an initial June 2026 version rested on a claim that the AI could never know who a student is. In October, reviewing FERPA, COPPA guidance, and state privacy statutes led to retiring that claim: privacy law is written around purpose limitation, entitlement, deletion on request, and auditable control, and pseudonymous classroom records remain personal information.</li>
-          <li><strong>Where the architecture went next:</strong> Ledger's database-enforced invariants (multi-tenant row isolation, excluded sensitive schema, fail-closed audit, hash-bound outbox) were generalized into <a href="purpose-gate.html"><code>purpose-gate</code> and <code>sendgate</code></a>.</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <p>Jeremy Sauber · <a href="mailto:js307@fordham.edu">js307@fordham.edu</a> · <a href="https://www.linkedin.com/in/jeremysauber">LinkedIn</a></p>
-      <p>Updated 9 December 2026. Static HTML and CSS; no cookies, tracking, or external requests.</p>
-    </div>
-  </footer>
-</body>
-</html>
+<article>
+<section><h2>Start with the decision</h2><div><div class="label">01 / Ledger</div><p>Take an excused absence. The useful outcome is to suppress the reminder before anyone drafts it. That led me to a design where rules decide whether to contact someone, a template supplies the starting point and staff review the wording.</p>
+<p>My early idea was to hide names. Small classes made the weakness obvious. A few details can identify someone even when the name is gone. I changed the question to what each step actually needs to know.</p>
+<p>The reviewed Ledger prototype scanned prompts for emails, phone numbers and identifiers. It lacked database row isolation and a separate sender process. I tested those ideas in <a href="purpose-gate.html">separate access and approval prototypes</a>.</p></div></section>
+<section><h2>Keep a local checkpoint</h2><div><div class="label">02 / Sentinel Gateway</div>
+<p>Before a document moves to a shared workflow, local code cleans the input and checks for sensitive material. A classifier and a second detector flag suspicious content. If classification fails, the item goes to review.</p>
+<p>Keeping sensitive material on the device shifts work to local hardware and creates a review queue. The detectors disagreed on some test examples. I wouldn’t use a clean score alone to authorize sharing.</p></div></section>
+<section><h2>Build a test district</h2><div><div class="label">03 / Sandbox District</div><p>I wanted repeatable tests before putting a tool near a real roster. The generator creates fictional students, grades, submissions and multilingual messages. A fixed seed gives the next run the same records.</p>
+<p>One test puts recognizable strings in records that should stay out of the workflow. If a string appears downstream, the test catches the leak. That checks known examples and leaves gaps wherever the fixture misses a real situation.</p>
+<p>These are private prototypes. Synthetic tests establish specific behavior under test conditions. They don’t establish legal compliance or readiness for deployment.</p></div></section>
+</article>
+<div class="next"><div class="label">Next case</div><a href="purpose-gate.html">Purpose-Bound Agent Access →</a></div>
+</main>
+<footer class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
+<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+</body></html>
