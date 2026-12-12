@@ -3,72 +3,47 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Projects | Jeremy Sauber</title>
-  <meta name="description" content="Selected AI governance, bounded MCP, and regulated-data systems built by Jeremy Sauber.">
-  <meta name="color-scheme" content="light dark">
-  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231d5fa8'/%3E%3Ctext x='16' y='21.5' font-family='system-ui,sans-serif' font-size='14' font-weight='700' fill='white' text-anchor='middle'%3EJS%3C/text%3E%3C/svg%3E">
+  <title>Selected work | Jeremy Sauber</title>
+  <meta name="description" content="Interactive AI prototypes, an open-source bridge to DaVinci Resolve and a playable MIDI tool.">
+  <meta property="og:title" content="Selected work | Jeremy Sauber">
+  <meta property="og:description" content="Interactive AI prototypes, an open-source bridge to DaVinci Resolve and a playable MIDI tool.">
+  <meta property="og:url" content="https://jts-nyc.github.io/projects/">
+  <meta property="og:type" content="website">
+  <link rel="canonical" href="https://jts-nyc.github.io/projects/">
+  <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../assets/css/site.css">
+
 </head>
 <body>
-  <a class="skip" href="#main">Skip to content</a>
-  <header class="site">
-    <div class="wrap">
-      <a class="name" href="../index.html">Jeremy Sauber</a>
-      <nav aria-label="Main">
-        <ul>
-        <li><a href="../index.html">Home</a></li>
-        <li><a href="../projects/index.html" aria-current="page">Projects</a></li>
-        <li><a href="../how-i-work.html">How I work</a></li>
-        <li><a href="../contact.html">Contact</a></li>
-        </ul>
-      </nav>
-    </div>
-  </header>
-  <main id="main">
-    <div class="wrap">
-      <h1>Projects</h1>
-      <p class="lede">Each page states the problem, what was built, how it was verified, and what remains unfinished or out of scope.</p>
-      <ul class="cards">
-        <li>
-          <article class="card">
-            <span class="tag">Interactive trace · Prototypes</span>
-            <h2 class="h3"><a href="purpose-gate.html">Purpose-Bound Agent Access</a></h2>
-            <p><code>purpose-gate</code>, <code>sendgate</code>, and PBAA v0.1: database-enforced agent scoping, SHA-256 human approval, and tamper-evident audit logs.</p>
-            <p class="more"><a href="purpose-gate.html">Open trace &amp; details</a></p>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <span class="tag">Public · MIT</span>
-            <h2 class="h3"><a href="resolve-ai-bridge.html">Resolve AI Bridge</a></h2>
-            <p>25 bounded MCP tools for DaVinci Resolve Studio with default-deny allowlist, plan-then-execute, SQLite write journal, idempotency, and post-write verification.</p>
-            <p class="more"><a href="resolve-ai-bridge.html">Read architecture</a> · <a href="https://github.com/jts-nyc/nle-agent-bridge">GitHub</a></p>
-          </article>
-        </li>
-        <li>
-          <article class="card">
-            <span class="tag">Regulated-data prototypes</span>
-            <h2 class="h3"><a href="regulated-ai-systems.html">Regulated-Data AI Systems</a></h2>
-            <p>Sentinel Gateway (409 tests), Sandbox District (synthetic OneRoster/Classroom server with 14 prompt-injection vectors and canary CI), and Ledger.</p>
-            <p class="more"><a href="regulated-ai-systems.html">Read case study</a></p>
-          </article>
-        </li>
-      </ul>
+<a class="skip" href="#main">Skip to content</a>
+<header class="wrap"><a class="brand" href="../index.html" aria-label="Jeremy Sauber, home"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg><span>Jeremy Sauber</span></a>
+<nav aria-label="Main"><a href="../projects/index.html" aria-current="page">Work</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact <span aria-hidden="true">↗</span></a></nav></header>
+<main class="wrap" id="main">
 
-      <h2>Also</h2>
-      <div class="prose">
-        <ul>
-          <li><a href="../how-i-work.html">How I work with AI agents</a>: written operating contract for multi-agent work and human approval gates.</li>
-          <li><a href="https://jts-nyc.github.io/MIDI-HERO/">MIDI Hero</a> (<a href="https://github.com/jts-nyc/MIDI-HERO">GitHub</a>, Apache 2.0): live zero-telemetry browser tool built for classroom keyboard practice.</li>
-        </ul>
-      </div>
-    </div>
-  </main>
-  <footer class="site">
-    <div class="wrap">
-      <p>Jeremy Sauber · <a href="mailto:js307@fordham.edu">js307@fordham.edu</a> · <a href="https://www.linkedin.com/in/jeremysauber">LinkedIn</a></p>
-      <p>Updated 9 December 2026. Static HTML and CSS; no cookies, tracking, or external requests.</p>
-    </div>
-  </footer>
-</body>
-</html>
+<section class="heading"><div class="label">Project index / 01–04</div><h1>Selected <em>work.</em></h1><p>Try an approval, plan an edit or play a part. Each case explains the decisions I made and where the evidence ends.</p></section>
+<section class="all" aria-label="Projects"><div class="cards"><a class="card" href="../projects/purpose-gate.html">
+    <img width="640" height="400" src="../assets/purpose-gate.svg" alt="">
+    <div class="label">01 / AI governance</div>
+    <h3>Purpose-Bound Agent Access</h3><p>Approve a reply, then change a word. See what happens to your approval.</p>
+    <span class="go">Try the demo <span aria-hidden="true">→</span></span>
+  </a><a class="card" href="../projects/resolve-ai-bridge.html">
+    <img width="640" height="400" src="../assets/resolve-ai-bridge.svg" alt="">
+    <div class="label">02 / Video production</div>
+    <h3>Resolve AI Bridge</h3><p>Plan a cut in DaVinci Resolve. What if the editor moves a clip before the agent acts?</p>
+    <span class="go">Plan an edit <span aria-hidden="true">→</span></span>
+  </a><a class="card" href="../projects/regulated-ai-systems.html">
+    <img width="640" height="400" src="../assets/regulated-ai-systems.svg" alt="">
+    <div class="label">03 / Data privacy</div>
+    <h3>Regulated-Data AI Systems</h3><p>An attendance note started a much bigger question about who gets to see what.</p>
+    <span class="go">Read the case <span aria-hidden="true">→</span></span>
+  </a><a class="card" href="https://jts-nyc.github.io/MIDI-HERO/">
+    <img width="640" height="400" src="../assets/midi-hero.svg" alt="">
+    <div class="label">04 / Music education</div>
+    <h3>MIDI Hero</h3><p>Pick a part and play along. The other instruments in your MIDI file become the band.</p>
+    <span class="go">Play MIDI Hero <span aria-hidden="true">↗</span></span>
+  </a></div></section>
+<p class="small">MIDI Hero opens as a standalone game. Use a computer with Chrome, Firefox or Edge. <a href="https://github.com/jts-nyc/MIDI-HERO">See its source on GitHub ↗</a></p>
+</main>
+<footer class="wrap"><a class="brand" href="../index.html"><svg viewBox="0 0 46 40" width="41" height="36" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="5.4" stroke-linecap="round"><path d="M4 18v5m9-12v18M22 4v32m9-24v16m9-11v6"/></svg>Jeremy Sauber</a>
+<div><a href="mailto:js307@fordham.edu">Email ↗</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></div></footer>
+</body></html>
