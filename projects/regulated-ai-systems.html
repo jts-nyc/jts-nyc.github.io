@@ -13,24 +13,16 @@
 <link rel="stylesheet" href="../assets/css/site.css">
 </head><body class="inside">
 <a href="#main" class="skip">Skip to content</a>
-<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact ↗</a></nav></header>
-<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Data boundaries</span></div><h1>The absence was excused.</h1>
-<p>A reminder to the family would be a mistake.</p>
-<p>So why ask an AI to draft one?</p>
-<p>In this fictional attendance case, the first decision is whether there’s any reason to contact home. Once the rule says no, the writing tool has no job to do.</p>
-<h2>I started by hiding names</h2>
-<p>Then I thought about a small class. How many people could fit a description like “the only bass player in the Tuesday group”? I could strip out every name and a teacher might still know exactly who I meant.</p>
-<p>I went back to ask what each step needed to see. I explored that question in three separate prototypes.</p>
-<h2>Ledger</h2>
-<p>For an eligible reminder, start with a template and let a staff member review the wording. The version I reviewed could scan prompts for email addresses, phone numbers and identifiers. It still lacked database rules to isolate individual records and a separate service to send messages.</p>
-<p>I tried those ideas in <a href="purpose-gate.html">a different prototype</a>.</p>
-<h2>Sentinel Gateway</h2>
-<p>I tried checking documents locally before sharing them. Two detectors disagreed on some of the examples. When classification failed, the item went to a person for review.</p>
-<p>That means somebody has a queue to work through. I’d want to know how often the checks interrupt people and what they miss before I asked a team to rely on them.</p>
-<h2>Sandbox District</h2>
-<p>I needed to be able to run the same mistake twice. This generator makes up students, grades, submissions and messages in several languages. Give it the same starting number and it produces the same district.</p>
-<p>I put a recognizable string in a record the next step should never see. If the string turns up downstream, I know I let something through. A clean run only tells me about the examples I thought to include.</p>
-<p>These are private experiments with synthetic cases. I haven’t established legal compliance or readiness for deployment.</p>
-<p><a href="../how-i-work.html">How I make product decisions</a></p></article></main>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">About</a><a href="../contact.html">Contact ↗</a></nav></header>
+<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Data boundaries</span></div><h1>The Tuesday bass player</h1>
+<p>Say I’ve removed every name from a rehearsal schedule. Someone asks who missed rehearsal. I say it was the bass player in the Tuesday group.</p>
+<p>If you know the band, I’ve just told you who it was.</p>
+<h2>An attendance example</h2>
+<p>Suppose the school already excused the absence. The office can skip the reminder before any writing assistant sees a student record. If a reminder is due, the writer might need the date and the policy. The address can stay with the system that delivers it.</p>
+<p>I’ve been testing parts of that process in three separate prototypes.</p>
+<p><strong>Ledger</strong> drafts from a template for staff review. Its prompt scanner looks for contact details and IDs. I still need to isolate records in the database and separate the sender from the writer. I tried the latter in <a href="purpose-gate.html">Purpose Gate</a>.</p>
+<p><strong>A mail filter</strong> checks material locally. In one test with a made-up name, the filter caught it in the message and missed it in the attached file’s name.</p>
+<p><strong>Sandbox District</strong> generates fictional classes, assignments and messages. I put a distinctive string in a record the next step shouldn’t receive, run the handoff and look for that string in the output.</p>
+<p>These are experiments with fictional records. None has been cleared for use with student data.</p></article></main>
 <footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
 </body></html>

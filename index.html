@@ -3,30 +3,71 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>AI strategy, music and production | Jeremy Sauber</title>
-<meta name="description" content="I’m a drummer and a teacher finishing my Fordham MBA. Try a twelve-second listening test that tripped up an AI coach.">
+<meta name="description" content="I’m a drummer and a teacher finishing my Fordham MBA. Play an eight-pad synth and try a drum lesson.">
 <meta property="og:title" content="AI strategy, music and production | Jeremy Sauber">
-<meta property="og:description" content="I’m a drummer and a teacher finishing my Fordham MBA. Try a twelve-second listening test that tripped up an AI coach.">
+<meta property="og:description" content="I’m a drummer and a teacher finishing my Fordham MBA. Play an eight-pad synth and try a drum lesson.">
 <meta property="og:url" content="https://jts-nyc.github.io/">
 <meta property="og:type" content="website">
 <link rel="canonical" href="https://jts-nyc.github.io/">
 <link rel="icon" href="assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="assets/css/site.css"><script defer src="assets/transport.js"></script>
+<link rel="stylesheet" href="assets/css/site.css"><link rel="stylesheet" href="assets/pads.css"><script defer src="assets/transport.js"></script><script defer src="assets/pads.js"></script><script defer src="assets/rack.js"></script>
+<noscript><style>.home .rack .listening[hidden]{display:block!important}.home .sampler,.home .selector,.home .inklink,.home .keys,.home .meter{display:none!important}</style></noscript>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Jeremy Sauber","url":"https://jts-nyc.github.io/","sameAs":["https://github.com/jts-nyc","https://www.linkedin.com/in/jeremysauber"]}</script>
 </head><body class="home">
 <a href="#main" class="skip">Skip to content</a>
-<header><a class="brand" href="index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="projects/index.html">Projects</a><a href="how-i-work.html">How I work</a><a href="contact.html">Contact ↗</a></nav></header>
+<header><a class="brand" href="index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="projects/index.html">Projects</a><a href="how-i-work.html">About</a><a href="contact.html">Contact ↗</a></nav></header>
 <main id="main">
 <div class="desk" id="work">
  <article class="letter">
- <h1>Hi, I’m <i>Jeremy.</i></h1>
- <p>I’m a music teacher, drummer and video producer finishing my MBA at Fordham in May 2027. I’m looking for work in AI strategy and implementation.</p>
- <p>I helped take music software from a pilot to a whole school district. <em>None of the teachers I needed to win over reported to me.</em></p>
- <p>I had to find out what they liked using, which buildings could handle a roomful of kids online at once and what would still work when I wasn’t there to help.</p>
- <p>That’s the part of an AI project I’d like to own on your team.</p>
+ <h1>Jeremy<br><i>Sauber</i></h1>
+ <p>I teach music on 25-key keyboards. I made <a href="https://jts-nyc.github.io/MIDI-HERO/">a game</a> so my students could play songs that don’t fit.</p>
+ <p>I play drums and edit video. I asked an AI to listen for a difference between two drum takes. See if you agree with it.</p>
+ <p><button class="inklink" type="button" data-rack="listen">Try the listening test ↗</button></p>
+ <p class="workline">Fordham MBA ’27 &nbsp; / &nbsp; AI implementation</p>
  <div class="sign"><svg viewBox="0 0 200 72" class="signature" role="img" aria-label="Jeremy" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M9 21Q35 6 77 8Q42 10 38 31C25 84 -2 61 30 41Q42 35 49 35C70 25 46 16 46 39Q48 51 68 30L73 25L68 42Q80 19 89 29L102 29C92 21 80 49 98 41L112 28L109 41Q122 20 123 35L122 40Q133 20 135 33T149 27C146 57 161 33 168 24C159 80 122 74 149 52L190 32"/><path d="M58 56Q97 42 136 47" stroke-width="1.5"/></svg><a href="mailto:js307@fordham.edu">Write to me ↗</a></div>
  </article>
- <section class="listening" aria-labelledby="listen">
- <div class="cue"><h2 id="listen">Did the snare come in late?</h2>
- <p>Listen to bar three of both takes. Four clicks count you in.</p></div>
+ <div class="rack" id="rack">
+ <div class="selector"><button type="button" data-rack="play" aria-pressed="true">01 &nbsp; Play synth</button><button type="button" data-rack="listen" aria-pressed="false">02 &nbsp; Tape test</button></div>
+ <section class="sampler" aria-label="Eight-pad synthesizer and loop sequencer" data-running="false" data-writing="false">
+  <div class="ps-case">
+    <div class="ps-plaque"><b>JS<span>–</span>08</b><i aria-hidden="true"></i><span>POLY SYNTH</span><span class="ps-power" aria-hidden="true"></span></div>
+    <div class="ps-top">
+      <div class="ps-glass">
+        <div class="ps-lcd"><span data-screen="voice">01 / KEYS</span><span data-screen="note">READY</span></div>
+        <svg class="ps-scope" viewBox="0 0 280 68" preserveAspectRatio="none" aria-hidden="true">
+          <path class="ps-mid" d="M0 34H280M140 0V68"></path>
+          <path class="ps-tail" d="M0 34 Q35 4 70 34 T140 34 T210 34 T280 34"></path>
+          <path class="ps-wave" d="M0 34 Q35 74 70 34 T140 34 T210 34 T280 34"></path>
+        </svg>
+      </div>
+      <button type="button" class="ps-dial" data-action="voice" aria-label="Change sound, currently Keys"><i aria-hidden="true"></i>Sound</button>
+      <button type="button" class="ps-dial" data-action="volume" aria-label="Change volume, currently medium"><i aria-hidden="true"></i>Level</button>
+    </div>
+    <div class="ps-grid" role="group" aria-label="Play notes with buttons or keys 1 to 8">
+      <button type="button" aria-keyshortcuts="1" aria-label="Play C4, key 1"><b>1</b><span>C<span>4</span></span></button>
+      <button type="button" aria-keyshortcuts="2" aria-label="Play D4, key 2"><b>2</b><span>D<span>4</span></span></button>
+      <button type="button" aria-keyshortcuts="3" aria-label="Play E4, key 3"><b>3</b><span>E<span>4</span></span></button>
+      <button type="button" aria-keyshortcuts="4" aria-label="Play G4, key 4"><b>4</b><span>G<span>4</span></span></button>
+      <button type="button" aria-keyshortcuts="5" aria-label="Play A4, key 5"><b>5</b><span>A<span>4</span></span></button>
+      <button type="button" aria-keyshortcuts="6" aria-label="Play C5, key 6"><b>6</b><span>C<span>5</span></span></button>
+      <button type="button" aria-keyshortcuts="7" aria-label="Play D5, key 7"><b>7</b><span>D<span>5</span></span></button>
+      <button type="button" aria-keyshortcuts="8" aria-label="Play E5, key 8"><b>8</b><span>E<span>5</span></span></button>
+    </div>
+    <div class="ps-steps" aria-hidden="true"><i>1</i><i>3</i><i>4</i><i>·</i><i>5</i><i>4</i><i>3</i><i>2</i></div>
+    <div class="ps-controls">
+      <button type="button" data-action="loop" aria-pressed="false"><span aria-hidden="true"></span><span>Loop</span></button>
+      <button type="button" data-action="write" aria-pressed="false"><span aria-hidden="true"></span><span>Write</span></button>
+      <button type="button" data-action="reset">Reset</button>
+      <button type="button" data-action="save" aria-label="Download this loop as a MIDI file"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M8 1v9m-4-4 4 4 4-4M2 11v3h12v-3"/></svg>MIDI</button>
+    </div>
+  </div>
+  <div class="ps-foot"><span role="status" data-screen="hint">Tap pads or use keys 1–8.</span><button type="button" data-action="motion" aria-pressed="true">Pause motion</button></div>
+  <noscript>Turn on JavaScript to play the synth.</noscript>
+</section>
+
+ <section hidden class="listening" aria-labelledby="listen">
+ <div class="cue"><h2 id="listen">Did the snare move?</h2>
+ <p>Compare bar three in A and B. Four clicks count you in.</p></div>
  <div id="deck" data-playing="idle">
  <div class="badge"><b>JS<span> / </span>MONO</b><i></i><span>01 &nbsp; DRUM LESSON</span></div>
  <div class="bay"><svg viewBox="0 0 502 300" class="tape" role="img" aria-label="A cassette labelled Snare test, 100 beats per minute" xmlns="http://www.w3.org/2000/svg">
@@ -63,16 +104,17 @@
  <noscript><a href="assets/drum.wav">Listen to the recording</a></noscript>
  <details class="answer"><summary>What did the AI hear?</summary>
  <p><strong>It flagged a late snare at 7.85 seconds. I’d given it the same take twice.</strong></p>
- <p>Every byte matched. Both buttons here play that same recording. Imagine practicing until you’d fixed a mistake you never made.</p>
- <p>My lesson player now flags identical files and asks for timing evidence. Next I want to know whether the advice helps someone play better on the second try.</p>
+ <p>Both buttons play the same file here, too.</p>
+ <p>The lesson player now checks for duplicate files before comparing takes.</p>
  <small>One blind test with a synthetic beat at 100 BPM.</small>
  </details>
  </section>
+ </div>
 </div>
-<section class="shelf"><div class="shelfhead"><h2>Also on my desk</h2><a href="projects/index.html">All projects →</a></div>
-<a href="projects/resolve-ai-bridge.html#edit-lab"><span>02 &nbsp; EDIT NOTES</span><strong>Keep the close-up. Move the interview.</strong><b>↗</b></a>
-<a href="projects/purpose-gate.html#approval"><span>03 &nbsp; OUTGOING MAIL</span><strong>I approved Friday. Who promised Monday?</strong><b>↗</b></a>
-<a href="projects/index.html#trace"><span>04 &nbsp; STOPWATCH</span><strong>Where did 43 seconds go?</strong><b>↗</b></a>
+<section class="shelf"><div class="shelfhead"><h2>Selected work</h2><a href="projects/index.html">All projects →</a></div>
+<a href="projects/resolve-ai-bridge.html"><span>RESOLVE AI BRIDGE</span><strong>Which frame ends up in the cut?</strong><b>↗</b></a>
+<a href="projects/purpose-gate.html#approval"><span>PURPOSE GATE</span><strong>Changing an approved email</strong><b>↗</b></a>
+<a href="projects/index.html#trace"><span>TRACE VIEWER</span><strong>Where did 43 seconds go?</strong><b>↗</b></a>
 </section></main>
 <footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
 </body></html>
