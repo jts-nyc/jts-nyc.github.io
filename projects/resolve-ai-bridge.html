@@ -13,10 +13,10 @@
 <link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/timeline.js"></script>
 </head><body class="inside">
 <a href="#main" class="skip">Skip to content</a>
-<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">How I work</a><a href="../contact.html">Contact ↗</a></nav></header>
-<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Resolve AI Bridge</span></div><h1>Where does frame 200 go?</h1>
-<p>I passed a start of 100 and an end of 200 to DaVinci Resolve’s editing API. Would you expect 100 frames or 101?</p>
-<p>I got <strong>100</strong>. The last frame in the shot was 199.</p>
+<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">About</a><a href="../contact.html">Contact ↗</a></nav></header>
+<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Resolve AI Bridge</span></div><h1>The cut ends at 199</h1>
+<p>I passed a start of 100 and an end of 200 to DaVinci Resolve’s editing API.</p>
+<p>The result lasted <strong>100 frames</strong>. Frame 200 belonged to the next shot.</p>
 <p>The example that shipped with the software suggested I’d get the extra frame. I tried eight cuts in Resolve Studio 21.0.0.48. Each one stopped just short of the end number. <a href="https://github.com/jts-nyc/nle-agent-bridge/blob/main/docs/RECALIBRATION.md">Here are the measurements.</a></p>
 <p>That’s one reason my AI editing assistant starts out read-only on an unfamiliar build of Resolve.</p>
 <section id="edit-lab" class="lab" aria-label="Edit simulator">
@@ -32,7 +32,7 @@
 <p>It records the request in SQLite, makes the edit and reads back the result. Repeat a successful request with the same key and you get the saved answer. If the edit was interrupted, inspect the timeline before deciding what to do next. There’s no automatic undo.</p>
 <h2>The title that disappeared</h2>
 <p>One of the strangest results came from Fusion. I could read back a perfectly good set of instructions for a title. In the rendered frame I saw plain footage. The fix on this build was to load the clip on the Fusion page before editing it.</p>
-<p>I can check the instructions all day. Eventually I have to look at the picture.</p>
+<p>I now check the rendered frame as part of the test.</p>
 <p><a href="https://github.com/jts-nyc/nle-agent-bridge/blob/main/docs/RECALIBRATION.md">Read the calibration notes</a> · <a href="https://github.com/jts-nyc/nle-agent-bridge">Get the MIT-licensed alpha</a></p>
 <p>Live tests used Apple silicon, Python 3.13 and Resolve Studio 21.0.0.48. They covered media reads, appends, markers, a backup save and a Fusion lower third. Backup restoration, Windows and Linux are untested. The bridge has no render tool.</p>
 <p><a href="purpose-gate.html#approval">Next, change an approved reply</a></p></article></main>

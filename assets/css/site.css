@@ -178,3 +178,29 @@ button:disabled{opacity:.55;cursor:auto}
   #trace .tr-head {border-left:2px solid Highlight}
   #trace input[type=range] {appearance:auto}
 }
+.rack{min-width:0;align-self:center}
+.selector{display:flex;gap:2em;margin:0 0 1.1em;justify-content:center;font:600 clamp(13px,1.2vw,16px)/1.2 var(--mono)}
+.selector button,.inklink{padding:0;background:none;border:0;font:inherit;color:inherit;cursor:pointer}
+.selector button{padding:12px 0;color:#e7ddbe;border-bottom:2px solid transparent}
+.selector button[aria-pressed=true]{border-bottom-color:#ff8a54;color:white}
+.selector button[aria-pressed=true]:before{content:'● ';color:#ff9865}
+.inklink,.letter a{color:var(--blue);text-decoration:underline;text-underline-offset:.18em}
+.inklink:hover{text-decoration-thickness:2px}
+.letter h1{font-size:clamp(64px,7vw,105px);line-height:.82;letter-spacing:-.075em;margin:0 0 .33em}
+.letter h1 i{padding-left:.38em}
+.letter .workline{font:600 clamp(11px,1.05vw,15px)/1.35 var(--mono);border-top:1px solid #182e2d5c;padding-top:1.2em}
+.desk{padding-block:56px 58px;grid-template-columns:1fr 1.1fr;gap:5%}
+.letter{padding:clamp(26px,3.2vw,50px) clamp(28px,3.4vw,55px) 32px}
+[hidden]{display:none!important}
+@media(prefers-reduced-motion:no-preference){
+@keyframes land{from{opacity:0;translate:0 -18px;rotate:3deg}to{opacity:1;translate:0;rotate:0deg}}
+@keyframes draw{from{stroke-dashoffset:1100}to{stroke-dashoffset:0}}
+.letter{animation:land .54s ease-out both}
+.rack{animation:land .55s .08s ease-out backwards}
+.signature path{stroke-dasharray:1100;animation:draw 1.8s .5s ease-in-out backwards}
+.shelf>a{transition:transform .23s cubic-bezier(.2,.65,.3,1)}
+.shelf>a:hover{transform:translateY(-3px) rotate(-.45deg)}
+.brand:hover svg{transform:rotate(9deg);transition:transform .24s}
+}
+@media(max-width:780px){.desk{grid-template-columns:1fr;gap:35px;padding-block:12px 34px}.rack{grid-row:1}.letter h1{font-size:clamp(38px,10vw,60px)}.letter h1 br{display:none}.letter h1 i{padding-left:.16em}.selector{margin-bottom:.5em}.letter{font-size:18px}.rack .cue p{margin:8px 0 14px}}
+@media(max-width:345px){.selector{gap:1.2em;font-size:12px}}
