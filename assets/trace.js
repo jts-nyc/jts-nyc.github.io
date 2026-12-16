@@ -43,7 +43,7 @@
     find('#trace-announce').textContent = slider.getAttribute('aria-valuetext');
   }
   slider.addEventListener('input',update);
-  find('#trace-overlap').addEventListener('click',()=>jump(102));
+  find('#trace-overlap').addEventListener('click',()=>jump(96));
   find('#trace-gap').addEventListener('click',()=>{
     const next = gaps.find(g => g.start > Number(slider.value)) || gaps[0];
     jump(next.start);
