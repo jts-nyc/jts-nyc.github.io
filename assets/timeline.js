@@ -2,6 +2,8 @@
   const get = id => document.getElementById(id);
   const track = document.querySelector('.timeline');
   const status = get('status');
+  if (!track) return;
+  document.querySelector('.lab .controls').hidden = false;
   let revision, planned;
   function reset() {
     revision = 1;
