@@ -61,7 +61,10 @@
   function set(next) {
     folded = next;
     paint(folded);
+    const had = document.activeElement;
     go.disabled = folded; reset.disabled = !folded;
+    // Disabling the pressed button would drop keyboard focus to the page.
+    if (had === go && folded) reset.focus(); else if (had === reset && !folded) go.focus();
     const out = riff.filter(n => !fits(n)).length;
     status.textContent = folded
       ? `Folded. ${out} notes moved by one octave. The rhythm stayed the same.`
