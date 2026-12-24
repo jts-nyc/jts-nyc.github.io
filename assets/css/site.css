@@ -208,6 +208,8 @@ body[style*="graphite)"] .slate-info span:nth-child(2){color:#c9cdcf}
 .fold-svg{display:block;width:100%;height:auto}
 .fold-svg .note{transition:transform var(--beat) var(--spring),fill .2s;transform-box:view-box}
 .fold-svg text{font:600 11px var(--mono);fill:#c9cdcf;letter-spacing:.06em}
+/* The drawing scales down on phones, so its labels have to start larger. */
+@media (max-width:760px){.fold-svg text{font-size:20px;letter-spacing:0}}
 
 /* Projects index */
 .bin{display:flex;flex-wrap:wrap;gap:4px;list-style:none;padding:8px!important;margin:26px 0 10px;background:var(--case);border-radius:8px}
@@ -216,7 +218,9 @@ body[style*="graphite)"] .slate-info span:nth-child(2){color:#c9cdcf}
 .bin a:hover{transform:translateY(-3px)}
 .bin b{font:700 16px/1.1 var(--sans)}
 .bin span{font:500 13px/1.25 var(--sans)}
-.bin a:focus-visible{outline:3px solid var(--ink)}
+.bin a:focus-visible{outline:3px solid #fff}
+/* The ink focus ring disappears on the dark panels. */
+.lab :focus-visible,.arr :focus-visible,.rack .selector button:focus-visible,.rack summary:focus-visible,.rack .listening a:focus-visible{outline-color:#fff}
 .proj{margin-top:60px;padding-top:18px;border-top:2px solid var(--ink);position:relative}
 .proj .kicker{display:flex;align-items:center;gap:10px}
 .proj .kicker:before{content:"";width:22px;height:12px;border-radius:2px;background:var(--c);box-shadow:inset 0 -2px #0003}
@@ -274,8 +278,6 @@ body[style*="graphite)"] .slate-info span:nth-child(2){color:#c9cdcf}
 #trace .tr-legend i{display:inline-block;width:14px;height:10px;border-radius:2px;margin-right:7px;vertical-align:0}
 #trace .k-rev{background:var(--blue)}#trace .k-both{background:var(--orange)}#trace .k-work{background:var(--teal)}
 
-/* Anchors land below the sticky track */
-[id],.room{scroll-margin-top:96px}
 .workline .links{display:flex;flex-wrap:wrap;gap:4px 18px;margin-top:8px}
 .shot{margin:18px 0 8px}
 .shot img{display:block;width:100%;height:auto;border-radius:8px;box-shadow:0 0 0 1px #14151622,0 14px 28px -18px #000a}
@@ -293,6 +295,9 @@ body[style*="graphite)"] .slate-info span:nth-child(2){color:#c9cdcf}
 .foot a:hover{text-decoration:underline}
 .keyhint{margin-left:auto;font:500 12px/1.6 var(--mono);color:var(--dim);display:none}
 .js .keyhint{display:block}
+/* Where the key hint is hidden, don't leave an empty ruled footer behind. */
+html:not(.js) .foot:not(:has(a)){display:none}
+@media (max-width:760px),(pointer:coarse){.foot:not(:has(a)){display:none}}
 kbd{font:600 11px/1 var(--mono);display:inline-block;padding:4px 6px;margin:0 3px 0 8px;border-radius:3px;background:var(--panel);box-shadow:0 2px #0004;color:var(--ink)}
 
 /* ---------- Cuts between pages ---------- */
@@ -356,9 +361,8 @@ html:active-view-transition-type(back)::view-transition-new(main){animation-name
  .tc b{font-size:11px;padding:5px 6px}
  .snd{padding:8px 11px 8px 9px;font-size:12px}
  html{scroll-padding-top:112px}
- [id],.room{scroll-margin-top:112px}
  .track{padding:12px 4vw 8px}
- .track ol{flex-wrap:wrap;gap:3px;margin-top:0}
+ .track ol{flex-wrap:wrap;gap:11px 3px;margin-top:0}
  .track ol:before{top:-9px;height:4px}
  .track li{flex:1 1 auto}
  .track a{height:36px;padding:0 10px;font-size:13px;justify-content:center}
