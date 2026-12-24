@@ -16,7 +16,7 @@
   const levels = ['Muted','Low','Medium','High'];
   const preset = [0,2,3,null,4,3,2,1];
   const gains = [0,.09,.18,.26];
-  const label = 'Tap pads or use keys 1–8.';
+  const label = matchMedia('(pointer: coarse)').matches ? 'Tap the pads.' : 'Click a pad. Then keys 1–8 play too.';
   const name = i => 'CDEGACDE'[i] + ((i > 4 ? 5 : 4) - (tone === 2 ? 2 : 0));
   const midiNumber = i => notes[i] - (tone === 2 ? 24 : 0);
   // 96 bpm. A pair of eighths uses 270 + 210 ticks out of 480 per beat.
@@ -83,8 +83,8 @@
   function knobs() {
     voice.textContent = '0'+(tone+1)+' / '+tones[tone].toUpperCase();
     for (const [b,text,angle] of [
-      ['voice','Change sound, currently '+tones[tone],[-55,10,85][tone]],
-      ['volume','Change volume, currently '+levels[level],[-126,-48,32,120][level]]
+      ['voice','Sound: '+tones[tone]+'. Change sound',[-55,10,85][tone]],
+      ['volume','Level: '+levels[level].toLowerCase()+'. Change volume',[-126,-48,32,120][level]]
     ]) {
       button(b).style.setProperty('--ps-angle',angle+'deg');
       button(b).setAttribute('aria-label',text);
@@ -276,7 +276,7 @@
     });
   });
   document.addEventListener('keydown',e => {
-    if (!visible() || !seen || e.repeat || e.defaultPrevented || e.isComposing ||
+    if (!visible() || !seen || !e.target.closest?.('.sampler') || e.repeat || e.defaultPrevented || e.isComposing ||
         e.altKey || e.ctrlKey || e.metaKey || e.shiftKey ||
         e.target.closest?.('input,textarea,select,[contenteditable],[role="textbox"]')) return;
     if (/^[1-8]$/.test(e.key)) play(Number(e.key)-1);
