@@ -11,9 +11,9 @@
     const active=listening?tape:pads;
     if(!matchMedia('(prefers-reduced-motion: reduce)').matches)active.animate?.([{opacity:.4,transform:'translateY(14px) rotate(1deg)'},{opacity:1,transform:'none'}],{duration:310,easing:'ease-out'});
   }
-  switches.forEach(b=>b.addEventListener('click',()=>{load(b.dataset.rack);if(b.classList.contains('inklink'))document.querySelector('.rack').scrollIntoView({block:'start'})}));
+  switches.forEach(b=>b.addEventListener('click',()=>{load(b.dataset.rack);if(b.classList.contains('inklink'))document.querySelector('.room').scrollIntoView({block:'start'})}));
   document.addEventListener('pads-play',()=>{if(!document.getElementById('drum').paused)document.querySelector('#stop').click()});
-  const deepLink=()=>{if(location.hash==='#listen'){load('listen');tape.scrollIntoView({block:'nearest'})}};
+  const deepLink=()=>{if(location.hash==='#listen'){load('listen');document.querySelector('.room').scrollIntoView({block:'start'})}};
   window.addEventListener('hashchange',deepLink);
   deepLink();
 })();

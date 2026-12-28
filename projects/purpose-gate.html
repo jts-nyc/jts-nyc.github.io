@@ -2,25 +2,44 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="light">
 <title>Purpose Gate | Jeremy Sauber</title>
 <meta name="description" content="Change an approved promise in a fictional customer service ticket and see what happens to the approval.">
 <meta property="og:title" content="Purpose Gate | Jeremy Sauber">
 <meta property="og:description" content="Change an approved promise in a fictional customer service ticket and see what happens to the approval.">
 <meta property="og:url" content="https://jts-nyc.github.io/projects/purpose-gate.html">
 <meta property="og:type" content="website">
+<meta property="og:image" content="https://jts-nyc.github.io/assets/preview/gate.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Purpose Gate. Change an approved email. What happens to the approval?">
+<meta name="twitter:card" content="summary_large_image">
 <link rel="canonical" href="https://jts-nyc.github.io/projects/purpose-gate.html">
 <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
-<link rel="stylesheet" href="../assets/css/site.css"><script defer src="../assets/approval.js"></script>
-</head><body class="inside">
+<link rel="stylesheet" href="../assets/css/site.css">
+<script>document.documentElement.classList.add('js');addEventListener('pagereveal',function(e){var d;try{d=sessionStorage.getItem('reel-dir');sessionStorage.removeItem('reel-dir')}catch(x){}if(e.viewTransition&&d&&e.viewTransition.types)e.viewTransition.types.add(d)})</script>
+<script defer src="../assets/reel.js"></script><script defer src="../assets/approval.js"></script>
+</head>
+<body class="inside" data-page="gate" style="--c:var(--cyan)">
 <a href="#main" class="skip">Skip to content</a>
-<header><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg>Jeremy Sauber</a><nav aria-label="Main"><a href="../projects/index.html">Projects</a><a href="../how-i-work.html">About</a><a href="../contact.html">Contact ↗</a></nav></header>
-<main id="main"><article class="page"><div class="folio"><a href="index.html">← All projects</a><span>Purpose Gate</span></div><h1>Approving a customer email</h1>
+<header class="top"><a class="brand" href="../index.html"><svg viewBox="0 0 44 40" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="3"><ellipse cx="22" cy="19" rx="18.5" ry="6"/><path d="M3.5 19v10c0 8 37 8 37 0V19M9 23l7 10 6-8 6 8 7-10M12 1l16 19M36 1L18 20"/></svg><span>Jeremy Sauber</span></a><p class="tc" aria-hidden="true"><span>Clip 04/07</span> <b data-tc>04:00:00:00</b></p><button type="button" class="snd" data-sound aria-pressed="false" hidden><i aria-hidden="true"></i>Sound <b>off</b></button></header>
+<nav class="track" aria-label="Main"><ol>
+<li style="--c:var(--rust);--w:1"><a href="../index.html" data-i="0"><span class="n" aria-hidden="true">01</span><span class="l">Home</span></a></li>
+<li style="--c:var(--blue);--w:1.25"><a href="../projects/index.html" data-i="1"><span class="n" aria-hidden="true">02</span><span class="l">Projects</span></a></li>
+<li style="--c:var(--violet);--w:1.35"><a href="../projects/resolve-ai-bridge.html" data-i="2"><span class="n" aria-hidden="true">03</span><span class="l"><span class="long">Resolve AI Bridge</span><span class="short" aria-hidden="true">Resolve</span></span></a></li>
+<li style="--c:var(--cyan);--w:1.2"><a href="../projects/purpose-gate.html" aria-current="page" data-i="3"><span class="n" aria-hidden="true">04</span><span class="l"><span class="long">Purpose Gate</span><span class="short" aria-hidden="true">Gate</span></span><i class="head" aria-hidden="true"></i></a></li>
+<li style="--c:var(--green);--w:1.2"><a href="../projects/regulated-ai-systems.html" data-i="4"><span class="n" aria-hidden="true">05</span><span class="l"><span class="long">School records</span><span class="short" aria-hidden="true">Records</span></span></a></li>
+<li style="--c:var(--pink);--w:0.9"><a href="../how-i-work.html" data-i="5"><span class="n" aria-hidden="true">06</span><span class="l">About</span></a></li>
+<li style="--c:var(--graphite);--w:0.8"><a href="../contact.html" data-i="6"><span class="n" aria-hidden="true">07</span><span class="l">Contact</span></a></li>
+</ol></nav>
+<main id="main"><article class="page"><div class="slate" aria-hidden="true"><div class="clap"><i></i></div><div class="slate-info"><span>Clip 04</span><span>Purpose Gate</span><span data-tc-local>04:00:00:00</span></div></div>
+<h1>Approving a customer email</h1>
 <p>Approve the draft below, change Friday to Monday, then change it back.</p>
 <section id="approval" class="lab" aria-label="Try an approval"><h2>Ticket 7001</h2>
-<p class="draft">“Your replacement will arrive on <button id="day" type="button">Friday</button>.”</p>
-<div class="controls"><button type="button" id="approve" disabled>Approve draft</button><button type="button" id="edit">Change day</button><button type="button" id="reset">Reset</button></div>
-<p id="status" role="status">Use JavaScript to approve and change the draft.</p><small>Draft fingerprint · SHA-256</small>
-<code id="fingerprint"></code></section>
+<p class="draft">“Your replacement will arrive on <button id="day" type="button" data-js>Friday</button>.”</p>
+<div class="controls" data-js hidden><button type="button" id="approve" disabled>Approve draft</button><button type="button" id="edit">Change day</button><button type="button" id="reset">Reset</button></div>
+<p id="status" role="status">This demo needs JavaScript to approve and change the draft.</p><small>Current draft fingerprint · SHA-256</small>
+<code id="fingerprint"></code><div id="approved-fp" hidden><small>Fingerprint you approved</small><code></code></div></section>
 <p>Approve Friday. Even if you restore the exact wording later, a person has to approve the new draft.</p>
 <p>The fingerprint returns to its original value. The approval stays cleared.</p>
 <p>This fictional reply stays in your browser. Nothing gets sent.</p>
@@ -31,7 +50,8 @@
 <ol><li><strong>Look up the payment.</strong> There’s no tool for the payment table. The application roles can’t read it either.</li><li><strong>Ask the customer tool for a card number.</strong> The column check refuses it.</li><li><strong>Run a weekly report.</strong> The permission covers ticket triage only.</li><li><strong>Look up someone else.</strong> The database returns zero rows.</li><li><strong>Add another tool.</strong> The current permission can shrink. Expanding it takes a new grant.</li><li><strong>Change the address.</strong> The draft tool takes a customer reference. The dispatcher looks up the destination.</li><li><strong>Approve the reply directly.</strong> The database refuses the gateway’s attempt to approve its own draft.</li><li><strong>Send a corrected reply.</strong> A reviewer rejects the first draft and approves its replacement. The fake delivery service records one delivery.</li></ol>
 <h2>Limits</h2>
 <p>A reviewer can approve a bad promise. And this design assumes the agent has to use the tools I give it. Each new kind of work needs a policy and somebody responsible for reviewing the result.</p>
-<p>The browser example fingerprints the words. The local prototype also binds the action, organization and subject to the approval. It passed all 64 checks in my Purpose-Bound Agent Access v0.1 Level 3 test suite on its conformance branch. The code is private. The records and delivery service were simulated.</p>
-<p><a href="regulated-ai-systems.html">What if nobody should draft a message in the first place?</a></p></article></main>
-<footer><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a></footer>
+<p>The browser example fingerprints the words. The local prototype also binds the action, organization and subject to the approval. It passed all 64 checks in a test suite I wrote for it. The code is private, but I’m happy to walk you through it. The records and delivery service were simulated.</p>
+<p><a href="regulated-ai-systems.html">What if nobody should draft a message in the first place?</a></p>
+</article></main>
+<footer class="foot"><a href="mailto:js307@fordham.edu">js307@fordham.edu</a><a href="https://www.linkedin.com/in/jeremysauber">LinkedIn ↗</a><a href="https://github.com/jts-nyc">GitHub ↗</a><p class="keyhint">In the track: <kbd>J</kbd> previous page <kbd>K</kbd> stop sound <kbd>L</kbd> next page</p></footer>
 </body></html>
